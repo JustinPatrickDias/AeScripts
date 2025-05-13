@@ -1,0 +1,1025 @@
+// UI from https://scriptui.joonas.me/
+var panelGlobal = this;
+
+var dialog = (panelGlobal instanceof Panel) ? panelGlobal : new Window("palette"); 
+    if ( !(panelGlobal instanceof Panel) ) dialog.text = "JD_Toolbox_v005"; 
+    dialog.preferredSize.width = 20; 
+    dialog.preferredSize.height = 20; 
+    dialog.orientation = "column"; 
+    dialog.alignChildren = ["center","top"]; 
+    dialog.spacing = 10; 
+    dialog.margins = 16; 
+
+var duplicateReplaceSource = dialog.add("button", undefined, undefined, {name: "duplicateReplaceSource"}); 
+    duplicateReplaceSource.helpTip = "Duplicates source and replaces source of selected layers. Like a selective version of true comp duplicator. "; 
+    duplicateReplaceSource.text = "Duplicate Source & Replace"; 
+    duplicateReplaceSource.preferredSize.width = Infinity; 
+
+// GROUP1
+// ======
+var group1 = dialog.add("group", undefined, {name: "group1"}); 
+    group1.orientation = "row"; 
+    group1.alignChildren = ["left","center"]; 
+    group1.spacing = 10; 
+    group1.margins = 0; 
+
+var nullCtrl = group1.add("button", undefined, undefined, {name: "nullCtrl"}); 
+    nullCtrl.helpTip = "Creates a new null object and parents all selected layers it. "; 
+    nullCtrl.text = "Null ctrl"; 
+    nullCtrl.preferredSize.width = 80; 
+
+var maskSplitter = group1.add("button", undefined, undefined, {name: "maskSplitter"}); 
+    maskSplitter.helpTip = "Splits selected layer with multiple masks into individual layers for each mask. Doesn't discern btwn add/subtract masks. "; 
+    maskSplitter.text = "Mask Splitter"; 
+    maskSplitter.preferredSize.width = 110; 
+
+// LAYERNAMER
+// ==========
+var LayerNamer = dialog.add("panel", undefined, undefined, {name: "LayerNamer"}); 
+    LayerNamer.text = "Layer Namer"; 
+    LayerNamer.orientation = "row"; 
+    LayerNamer.alignChildren = ["left","top"]; 
+    LayerNamer.spacing = 10; 
+    LayerNamer.margins = 10; 
+
+var layerNamerFX = LayerNamer.add("button", undefined, undefined, {name: "layerNamerFX"}); 
+    layerNamerFX.helpTip = "Renames selected layers to list of effects (usually for adj layers)"; 
+    layerNamerFX.text = "fx"; 
+    layerNamerFX.preferredSize.width = 50; 
+
+var precompLayerNamer = LayerNamer.add("button", undefined, undefined, {name: "precompLayerNamer"}); 
+    precompLayerNamer.helpTip = "Renames source name to match layer name"; 
+    precompLayerNamer.text = "Pre-comp"; 
+    precompLayerNamer.preferredSize.width = 80; 
+
+var preNamer = LayerNamer.add("button", undefined, undefined, {name: "preNamer"}); 
+    preNamer.helpTip = "adds \u0022_pre\u0022 to source name"; 
+    preNamer.text = "p_"; 
+    preNamer.preferredSize.width = 50; 
+
+// KEYFRAMEINOUT
+// =============
+var KeyframeInOut = dialog.add("panel", undefined, undefined, {name: "KeyframeInOut"}); 
+    KeyframeInOut.text = "Layer In/Out by Keyframe"; 
+    KeyframeInOut.orientation = "row"; 
+    KeyframeInOut.alignChildren = ["center","top"]; 
+    KeyframeInOut.spacing = 10; 
+    KeyframeInOut.margins = 10; 
+
+var inKeyframes = KeyframeInOut.add("button", undefined, undefined, {name: "inKeyframes"}); 
+    inKeyframes.helpTip = "Adjusts layer in to first keyframe."; 
+    inKeyframes.text = "In"; 
+    inKeyframes.preferredSize.width = 50; 
+
+var inOutKeyframes = KeyframeInOut.add("button", undefined, undefined, {name: "inOutKeyframes"}); 
+    inOutKeyframes.helpTip = "Adjusts layer in and out to first and last keyframes."; 
+    inOutKeyframes.text = "In/Out"; 
+    inOutKeyframes.preferredSize.width = 80; 
+
+var OutKeyframes = KeyframeInOut.add("button", undefined, undefined, {name: "OutKeyframes"}); 
+    OutKeyframes.helpTip = "Adjusts layer out to last keyframe."; 
+    OutKeyframes.text = "Out"; 
+    OutKeyframes.preferredSize.width = 50; 
+
+// PRECOMPWORKAREAINOUT
+// ====================
+var precompWorkAreaInOut = dialog.add("panel", undefined, undefined, {name: "precompWorkAreaInOut"}); 
+    precompWorkAreaInOut.text = "Precomp Work Area - In/Out"; 
+    precompWorkAreaInOut.orientation = "column"; 
+    precompWorkAreaInOut.alignChildren = ["center","top"]; 
+    precompWorkAreaInOut.spacing = 10; 
+    precompWorkAreaInOut.margins = 10; 
+
+var InOutWorkArea = precompWorkAreaInOut.add("button", undefined, undefined, {name: "InOutWorkArea"}); 
+    InOutWorkArea.helpTip = "Adjusts the Work Area within a Precomp to match it's In/Out Points in the outer comp"; 
+    InOutWorkArea.text = "In/Out > Work Area"; 
+    InOutWorkArea.preferredSize.width = 200; 
+
+var workAreaInOut = precompWorkAreaInOut.add("button", undefined, undefined, {name: "workAreaInOut"}); 
+    workAreaInOut.helpTip = "Adjusts the In/Out Points of a Precomp to match the Work Area within the precomp"; 
+    workAreaInOut.text = "Work Area > In/Out"; 
+    workAreaInOut.preferredSize.width = 200; 
+
+// PROJECTCLEANUP
+// ==============
+var ProjectCleanUp = dialog.add("panel", undefined, undefined, {name: "ProjectCleanUp"}); 
+    ProjectCleanUp.text = "Project Clean Up"; 
+    ProjectCleanUp.orientation = "column"; 
+    ProjectCleanUp.alignChildren = ["center","top"]; 
+    ProjectCleanUp.spacing = 10; 
+    ProjectCleanUp.margins = 10; 
+
+var projectSorter = ProjectCleanUp.add("button", undefined, undefined, {name: "projectSorter"}); 
+    projectSorter.helpTip = "Sorts projects"; 
+    projectSorter.text = "Project Sorter"; 
+    projectSorter.preferredSize.width = 200; 
+
+var deleteGuides = ProjectCleanUp.add("button", undefined, undefined, {name: "deleteGuides"}); 
+    deleteGuides.helpTip = "Deletes guide layers in selected comps"; 
+    deleteGuides.text = "Delete Guide Layers"; 
+    deleteGuides.preferredSize.width = 200; 
+
+var consolidatePrecomps = ProjectCleanUp.add("button", undefined, undefined, {name: "consolidatePrecomps"}); 
+    consolidatePrecomps.helpTip = "Replaces all instances of selected precomps with the first. Works with imported assets as well. Doesn't check that they're identical. "; 
+    consolidatePrecomps.text = "Consolidate"; 
+    consolidatePrecomps.preferredSize.width = 200; 
+
+dialog.layout.layout(true);
+dialog.layout.resize();
+dialog.onResizing = dialog.onResize = function () { this.layout.resize(); }
+
+if ( dialog instanceof Window ) dialog.show();
+
+
+
+// Duplicate & Replace Source
+duplicateReplaceSource.onClick = function()
+{
+    // Ensure something is selected
+    if (app.project.activeItem == null || !(app.project.activeItem instanceof CompItem)) {
+        alert("Please select some layers in a composition.");
+        return;
+    }
+
+    var comp = app.project.activeItem;
+    var selectedLayers = comp.selectedLayers;
+
+    if (selectedLayers.length === 0) {
+        alert("Please select at least one layer.");
+        return;
+    }
+
+    app.beginUndoGroup("Duplicate and Replace Selected Layers");
+
+    // Keep track of already duplicated sources
+    var duplicatedSources = {};
+
+    // Loop through the selected layers
+    for (var i = 0; i < selectedLayers.length; i++) {
+        var layer = selectedLayers[i];
+        var source = layer.source;
+
+        // Only process layers with a source (AVLayer)
+        if (source != null) {
+            var sourceId = source.id;
+
+            // Check if we have already duplicated this source
+            if (!duplicatedSources[sourceId]) {
+                // Duplicate the source in the project panel
+                var duplicatedSource = source.duplicate();
+                
+                // Store the duplicated source reference
+                duplicatedSources[sourceId] = duplicatedSource;
+            }
+
+            // Replace the layer's source with the duplicated source
+            layer.replaceSource(duplicatedSources[sourceId], false);
+        }
+    }
+
+    app.endUndoGroup();
+};
+
+// Null Ctrl
+nullCtrl.onClick = function()
+    { 
+        app.beginUndoGroup("Create Null and Parent Layers");
+        // Ensure something is selected
+    if (app.project.activeItem && app.project.activeItem.selectedLayers.length > 0) {
+       
+
+        var comp = app.project.activeItem; // Get the active composition
+        var selectedLayers = comp.selectedLayers; // Get the selected layers
+        var smallestIndex = Math.min.apply(null, selectedLayers.map(function(layer) { return layer.index; })); // Find smallest index
+
+        // Create a new null object
+        var nullLayer = comp.layers.addNull();
+        nullLayer.name = "ctrl"; // Rename it to "ctrl"
+        nullLayer.moveBefore(comp.layer(smallestIndex + 1)); // Move it to one index after the smallest selected layer
+
+        // Parent all selected layers to the new null object
+        for (var i = 0; i < selectedLayers.length; i++) {
+            selectedLayers[i].parent = nullLayer;
+        }
+
+        app.endUndoGroup();
+    } 
+    else {alert("Please select at least one layer.");}
+}
+
+// Mask Splitter
+maskSplitter.onClick = function() {
+    var comp = app.project.activeItem;
+
+    if (!(comp instanceof CompItem)) {
+        alert("Please select a composition.");
+        return;
+    }
+
+    if (comp.selectedLayers.length === 0) {
+        alert("Please select a layer with masks.");
+        return;
+    }
+
+    app.beginUndoGroup("Split Layer by Masks");
+
+    var selectedLayer = comp.selectedLayers[0];
+    var maskProps = selectedLayer.property("ADBE Mask Parade");
+
+
+    // Create a null object
+    var nullLayer = comp.layers.addNull();
+    nullLayer.name = selectedLayer.name + " - Controller";
+
+    // Match the null's position, scale, and rotation to the original layer
+    nullLayer.transform.position.setValue(selectedLayer.transform.position.value);
+    nullLayer.transform.anchorPoint.setValue(selectedLayer.transform.anchorPoint.value);
+    nullLayer.transform.scale.setValue(selectedLayer.transform.scale.value);
+    nullLayer.transform.rotation.setValue(selectedLayer.transform.rotation.value);
+
+    // Parent new layers to this null
+    for (var i = maskProps.numProperties; i >= 1; i--) {
+        var mask = maskProps.property(i);
+
+        // Duplicate the layer
+        var newLayer = selectedLayer.duplicate();
+
+        // Remove all other masks from the duplicated layer
+        for (var j = maskProps.numProperties; j >= 1; j--) {
+            if (j !== i) {
+                newLayer.property("ADBE Mask Parade").property(j).remove();
+            }
+        }
+
+        // Rename the new layer to match the mask name
+        newLayer.name = mask.name;
+
+        // Parent the new layer to the null
+        newLayer.parent = nullLayer;
+    }
+
+    // Delete the original layer
+    selectedLayer.remove();
+
+    app.endUndoGroup();
+}
+
+// Layer In X Keyframes
+inKeyframes.onClick = function () {
+    app.beginUndoGroup("Adjust Layer In Point");
+
+    var comp = app.project.activeItem;
+
+    // Ensure the active item is a composition
+    if (comp === null || !(comp instanceof CompItem)) {
+        alert("Please select a composition.");
+        return;
+    }
+
+    // Get selected layers
+    var selectedLayers = comp.selectedLayers;
+
+    // Ensure at least one layer is selected
+    if (selectedLayers.length === 0) {
+        alert("Please select at least one layer.");
+        return;
+    }
+
+    // Recursive function to find the earliest keyframe time in a property group
+    function findFirstKeyTime(propertyGroup) {
+        var firstKeyTime = null;
+
+        if (propertyGroup.numProperties === undefined) {
+            return firstKeyTime;
+        }
+
+        for (var i = 1; i <= propertyGroup.numProperties; i++) {
+            var property = propertyGroup.property(i);
+
+            if (property.propertyType === PropertyType.PROPERTY) {
+                // If property has keyframes
+                if (property.numKeys > 0) {
+                    var keyTime = property.keyTime(1); // First keyframe
+                    if (firstKeyTime === null || keyTime < firstKeyTime) {
+                        firstKeyTime = keyTime;
+                    }
+                }
+            } else if (property.propertyType === PropertyType.INDEXED_GROUP || property.propertyType === PropertyType.NAMED_GROUP) {
+                // Recursively check properties within groups
+                var nestedFirstKeyTime = findFirstKeyTime(property);
+                if (nestedFirstKeyTime !== null && (firstKeyTime === null || nestedFirstKeyTime < firstKeyTime)) {
+                    firstKeyTime = nestedFirstKeyTime;
+                }
+            }
+        }
+
+        return firstKeyTime;
+    }
+
+    // Iterate through each selected layer
+    for (var i = 0; i < selectedLayers.length; i++) {
+        var layer = selectedLayers[i];
+
+        // Find the earliest keyframe time
+        var firstKeyTime = findFirstKeyTime(layer);
+
+        // Adjust layer in point if a keyframe exists
+        if (firstKeyTime !== null) {
+            layer.inPoint = firstKeyTime;
+        }
+    }
+
+    app.endUndoGroup();
+};
+
+// Layer In/Out X Keyframes
+inOutKeyframes.onClick = function () {
+    app.beginUndoGroup("Adjust Layer In/Out Points");
+
+    var comp = app.project.activeItem;
+
+    // Ensure the active item is a composition
+    if (comp === null || !(comp instanceof CompItem)) {
+        alert("Please select a composition.");
+        return;
+    }
+
+    // Get selected layers
+    var selectedLayers = comp.selectedLayers;
+
+    // Ensure at least one layer is selected
+    if (selectedLayers.length === 0) {
+        alert("Please select at least one layer.");
+        return;
+    }
+
+    // Recursive function to find keyframe times in a property group
+    function findKeyframeTimes(propertyGroup, keyTimes) {
+        if (propertyGroup.numProperties === undefined) {
+            return;
+        }
+
+        for (var i = 1; i <= propertyGroup.numProperties; i++) {
+            var property = propertyGroup.property(i);
+
+            if (property.propertyType === PropertyType.PROPERTY) {
+                // If property has keyframes
+                if (property.numKeys > 0) {
+                    keyTimes.push(property.keyTime(1)); // First keyframe
+                    keyTimes.push(property.keyTime(property.numKeys)); // Last keyframe
+                }
+            } else if (property.propertyType === PropertyType.INDEXED_GROUP || property.propertyType === PropertyType.NAMED_GROUP) {
+                // Recursively check properties within groups
+                findKeyframeTimes(property, keyTimes);
+            }
+        }
+    }
+
+    // Iterate through each selected layer
+    for (var i = 0; i < selectedLayers.length; i++) {
+        var layer = selectedLayers[i];
+        var keyTimes = [];
+
+        // Collect all keyframe times
+        findKeyframeTimes(layer, keyTimes);
+
+        if (keyTimes.length > 0) {
+            // Find earliest and latest keyframe times
+            var firstKeyTime = Math.min.apply(null, keyTimes);
+            var lastKeyTime = Math.max.apply(null, keyTimes);
+
+            // Adjust layer in/out points
+            layer.inPoint = firstKeyTime;
+            layer.outPoint = lastKeyTime;
+        }
+    }
+
+    app.endUndoGroup();
+};
+
+// Layer Out X Keyframes
+OutKeyframes.onClick = function () {
+    app.beginUndoGroup("Adjust Layer Out Point");
+
+    var comp = app.project.activeItem;
+
+    // Ensure the active item is a composition
+    if (comp === null || !(comp instanceof CompItem)) {
+        alert("Please select a composition.");
+        return;
+    }
+
+    // Get selected layers
+    var selectedLayers = comp.selectedLayers;
+
+    // Ensure at least one layer is selected
+    if (selectedLayers.length === 0) {
+        alert("Please select at least one layers.");
+        return;
+    }
+
+    // Recursive function to find the latest keyframe time in a property group
+    function findLastKeyTime(propertyGroup) {
+        var lastKeyTime = null;
+
+        if (propertyGroup.numProperties === undefined) {
+            return lastKeyTime;
+        }
+
+        for (var i = 1; i <= propertyGroup.numProperties; i++) {
+            var property = propertyGroup.property(i);
+
+            if (property.propertyType === PropertyType.PROPERTY) {
+                // If property has keyframes
+                if (property.numKeys > 0) {
+                    var keyTime = property.keyTime(property.numKeys); // Last keyframe
+                    if (lastKeyTime === null || keyTime > lastKeyTime) {
+                        lastKeyTime = keyTime;
+                    }
+                }
+            } else if (property.propertyType === PropertyType.INDEXED_GROUP || property.propertyType === PropertyType.NAMED_GROUP) {
+                // Recursively check properties within groups
+                var nestedLastKeyTime = findLastKeyTime(property);
+                if (nestedLastKeyTime !== null && (lastKeyTime === null || nestedLastKeyTime > lastKeyTime)) {
+                    lastKeyTime = nestedLastKeyTime;
+                }
+            }
+        }
+
+        return lastKeyTime;
+    }
+
+    // Iterate through each selected layer
+    for (var i = 0; i < selectedLayers.length; i++) {
+        var layer = selectedLayers[i];
+
+        // Find the latest keyframe time
+        var lastKeyTime = findLastKeyTime(layer);
+
+        // Adjust layer out point if a keyframe exists
+        if (lastKeyTime !== null) {
+            layer.outPoint = lastKeyTime;
+        }
+    }
+
+    app.endUndoGroup();
+};
+
+// Precomp Work Area > In/Out
+workAreaInOut.onClick = function () {
+    app.beginUndoGroup("Adjust Precomp In/Out Points for Selected Layers");
+
+    // Ensure a composition is selected
+    var activeComp = app.project.activeItem;
+    if (!(activeComp instanceof CompItem)) {
+        alert("Please select a composition.");
+        return;
+    }
+
+    // Ensure layers are selected
+    var selectedLayers = activeComp.selectedLayers;
+    if (selectedLayers.length === 0) {
+        alert("Please select one or more precomp layers in the active composition.");
+        return;
+    }
+
+    // Iterate through all selected layers
+    for (var i = 0; i < selectedLayers.length; i++) {
+        var precompLayer = selectedLayers[i];
+
+        // Check if the layer is a precomp
+        if (!(precompLayer.source instanceof CompItem)) {
+            alert("One of the selected layers is not a precomposition. Skipping it.");
+            continue;
+        }
+
+        // Get the source precomp and its work area
+        var precomp = precompLayer.source;
+        var workAreaStart = precomp.workAreaStart;
+        var workAreaEnd = workAreaStart + precomp.workAreaDuration;
+
+        // Adjust the in and out points of the precomp layer in the outer comp
+        var layerStartTime = precompLayer.startTime;
+        precompLayer.inPoint = layerStartTime + workAreaStart;
+        precompLayer.outPoint = layerStartTime + workAreaEnd;
+    }
+
+    app.endUndoGroup();
+};
+
+// Precomp In/Out > Work Area
+InOutWorkArea.onClick = function () {
+    app.beginUndoGroup("Adjust Precomp Work Area for Selected Layers");
+
+    // Ensure a composition is selected
+    var activeComp = app.project.activeItem;
+    if (!(activeComp instanceof CompItem)) {
+        alert("Please select a composition.");
+        return;
+    }
+
+    // Ensure layers are selected
+    var selectedLayers = activeComp.selectedLayers;
+    if (selectedLayers.length === 0) {
+        alert("Please select one or more precomp layers in the active composition.");
+        return;
+    }
+
+    // To track precomps with different in/out points
+    var precompInOutMap = {};
+
+    // Iterate through all selected layers
+    for (var i = 0; i < selectedLayers.length; i++) {
+        var precompLayer = selectedLayers[i];
+
+        // Check if the layer is a precomp
+        if (!(precompLayer.source instanceof CompItem)) {
+            alert("One of the selected layers is not a precomposition. Skipping it.");
+            continue;
+        }
+
+        var precomp = precompLayer.source;
+
+        // Check if time remapping is enabled for the precomp
+        if (precompLayer.canApplyTimeRemapping) {
+            alert("Error: Time remapping is enabled for one of the selected precomp layers. This is not supported.");
+            app.endUndoGroup();
+            return;
+        }
+
+        var layerInPoint = precompLayer.inPoint;
+        var layerOutPoint = precompLayer.outPoint;
+
+        // Check if the source precomp is already in the map
+        if (!precompInOutMap.hasOwnProperty(precomp.name)) {
+            // Add the first layer's in/out points to the map for this precomp
+            precompInOutMap[precomp.name] = {
+                source: precomp,
+                inPoint: layerInPoint,
+                outPoint: layerOutPoint
+            };
+        } else {
+            // Check if this precomp has different in/out points
+            var existing = precompInOutMap[precomp.name];
+            if (existing.inPoint !== layerInPoint || existing.outPoint !== layerOutPoint) {
+                alert("Error: The selected precomp layers reference the same precomp asset, but their in/out points are different.");
+                app.endUndoGroup();
+                return;
+            }
+        }
+
+        // Now adjust the work area of the precomp to match the in/out points of this layer
+        var workAreaStart = layerInPoint - precompLayer.startTime;
+        var workAreaEnd = layerOutPoint - precompLayer.startTime;
+        var workAreaDuration = workAreaEnd - workAreaStart;
+
+        precomp.workAreaStart = workAreaStart;
+        precomp.workAreaDuration = workAreaDuration;
+    }
+
+    app.endUndoGroup();
+};
+
+// Layer Namer FX
+layerNamerFX.onClick = function () {
+    // Get the active composition
+    var comp = app.project.activeItem;
+
+    // Check if the active item is a composition
+    if (!(comp && comp instanceof CompItem)) {
+        alert("Please select a composition.");
+        return;
+    }
+
+    // Get the selected layers
+    var selectedLayers = comp.selectedLayers;
+
+    // Check if layers are selected
+    if (selectedLayers.length === 0) {
+        alert("No layers selected. Please select layers.");
+        return;
+    }
+
+    // Start undo group for better undo management
+    app.beginUndoGroup("Rename Layers");
+
+    var errors = [];
+
+    // Loop through selected layers
+    for (var i = 0; i < selectedLayers.length; i++) {
+        var layer = selectedLayers[i];
+
+        // Check if the layer has effects
+        if (layer.property("Effects").numProperties === 0) {
+            errors.push("Layer " + layer.name + " has no effects applied.");
+            continue;
+        }
+
+        // Gather effect names
+        var effectNames = [];
+        for (var j = 1; j <= layer.property("Effects").numProperties; j++) {
+            effectNames.push(layer.property("Effects").property(j).name);
+        }
+
+        // Rename the layer based on effects
+        layer.name = effectNames.join(", ");
+    }
+
+    app.endUndoGroup();
+
+    // Display errors, if any
+    if (errors.length > 0) {
+        alert("Some issues were found:\n\n" + errors.join("\n"));
+    }
+};
+
+// Layer Namer Precomp
+precompLayerNamer.onClick = function () {
+    // Get the active composition
+    var comp = app.project.activeItem;
+
+    // Check if there is an active composition
+    if (!(comp && comp instanceof CompItem)) {
+        alert("Please select a composition and a layer to run this script.");
+        return;
+    }
+
+    // Check if a layer is selected
+    if (comp.selectedLayers.length === 0) {
+        alert("Please select at least one layer.");
+        return;
+    }
+
+    app.beginUndoGroup("Copy Layer Name to Source Name");
+
+    var sourceNameMap = {}; // To track sources and their associated layer names
+
+    for (var i = 0; i < comp.selectedLayers.length; i++) {
+        var layer = comp.selectedLayers[i];
+
+        // Check if the layer has a source that supports renaming
+        if (layer.source && (layer.source instanceof FootageItem || layer.source instanceof CompItem)) {
+            var source = layer.source;
+
+            // Check if the source is already in the map
+            if (source.id in sourceNameMap) {
+                if (sourceNameMap[source.id] !== layer.name) {
+                    alert(
+                        "Conflict detected: Layer \"" + layer.name + "\" and Layer \"" + sourceNameMap[source.id] + "\" reference the same source but have different names."
+                    );
+                    continue;
+                }
+            } else {
+                // Add the source and layer name to the map
+                sourceNameMap[source.id] = layer.name;
+            }
+
+            try {
+                source.name = layer.name;
+            } catch (e) {
+                alert("Could not rename source for layer: " + layer.name);
+            }
+        } else {
+            alert("Layer \"" + layer.name + "\" does not have a renameable source.");
+        }
+    }
+
+    app.endUndoGroup();
+};
+
+// Precomp Namer
+preNamer.onClick = function () {
+    // Begin undo group for a reversible operation
+    app.beginUndoGroup("pre_Namer");
+
+    // Get the selected items in the Project panel
+    var selectedItems = app.project.selection;
+
+    for (var i = 0; i < selectedItems.length; i++) {
+        var item = selectedItems[i];
+
+        // Ensure the item is a composition
+        if (item instanceof CompItem) {
+            var itemName = item.name;
+
+            // Check if the name starts with "p_", replace it with "pre_"
+            if (itemName.indexOf("pre_") === 0) {
+                item.name = "p_" + itemName.substring(4);
+            }
+            // If the name doesn't start with "x_", "p_", or "pre_", add "pre_"
+            else if (itemName.indexOf("x_") !== 0 && itemName.indexOf("p_") !== 0) {
+                item.name = "p_" + itemName;
+            }
+        }
+    }
+
+    // End undo group
+    app.endUndoGroup();
+}
+
+// Project Sorter
+projectSorter.onClick = function()
+{
+    function organizeProject() {
+        app.beginUndoGroup("Organize Project");
+
+        var project = app.project;
+        var rootFolder = project.rootFolder;
+        var compsFolder;
+        var solidsFolder;
+        var elementsFolder;
+        var precompsFolder;
+        var footageFolder;
+        var audioFolder;
+        var vectorFolder;
+        var imagesFolder;
+        var imgSeqFolder;
+
+        // Function to recursively move items to the root folder
+        function moveToRoot(item) {
+            if (item instanceof FolderItem) {
+                // Process child items first
+                for (var j = item.numItems; j >= 1; j--) {
+                    moveToRoot(item.item(j));
+                }
+                // Move the folder itself to the root if it's not already there
+                if (item.parentFolder !== rootFolder) {
+                    item.parentFolder = rootFolder;
+                }
+            } else {
+                // Move non-folder items to root
+                if (item.parentFolder !== rootFolder) {
+                    item.parentFolder = rootFolder;
+                }
+            }
+        }
+
+        // Function to delete empty folders
+        function deleteEmptyFolders() {
+            for (var i = project.numItems; i >= 1; i--) {
+                var item = project.item(i);
+                if (item instanceof FolderItem && item.numItems === 0 && item !== rootFolder) {
+                    item.remove();
+                }
+            }
+        }
+
+        // Function to create or get a folder
+        function getOrCreateFolder(name, parentFolder) {
+            for (var i = 1; i <= parentFolder.numItems; i++) {
+                var item = parentFolder.item(i);
+                if (item instanceof FolderItem && item.name === name) {
+                    return item;
+                }
+            }
+            return parentFolder.items.addFolder(name);
+        }
+
+        // Function to move compositions to the "comps" folder
+        function moveCompositionsToFolder() {
+            var compositions = [];
+            for (var i = project.numItems; i >= 1; i--) {
+                var item = project.item(i);
+                if (item instanceof CompItem) {
+                    compositions.push(item);
+                }
+            }
+            for (var j = 0; j < compositions.length; j++) {
+                compositions[j].parentFolder = compsFolder;
+            }
+        }
+
+        // Function to sort solids into the "solids" folder
+        function sortSolidsIntoFolder() {
+            var solids = [];
+            for (var i = project.numItems; i >= 1; i--) {
+                var item = project.item(i);
+                if (item instanceof FootageItem && item.mainSource instanceof SolidSource) {
+                    solids.push(item);
+                }
+            }
+            for (var j = 0; j < solids.length; j++) {
+                solids[j].parentFolder = solidsFolder;
+            }
+        }
+
+        // Function to sort remaining assets into the "elements" folder
+        function sortRemainingAssetsIntoFolder() {
+            var remainingItems = [];
+            for (var i = project.numItems; i >= 1; i--) {
+                var item = project.item(i);
+                // Check if the item is not already in a special folder
+                if (item.parentFolder === rootFolder && 
+                    item !== compsFolder && 
+                    item !== solidsFolder && 
+                    item !== elementsFolder) {
+                    remainingItems.push(item);
+                }
+            }
+            for (var j = 0; j < remainingItems.length; j++) {
+                remainingItems[j].parentFolder = elementsFolder;
+            }
+        }
+
+        // Function to sort precompositions into the "_pre" folder within the "comps" folder
+        function sortPrecompsIntoFolder() {
+            var precompositions = [];
+            var allComps = [];
+            var usedAsPrecomp = {};  // Use an object to track precompositions
+
+            // Collect all compositions
+            for (var i = project.numItems; i >= 1; i--) {
+                var item = project.item(i);
+                if (item instanceof CompItem) {
+                    allComps.push(item);
+                }
+            }
+
+            // Check which compositions are used as precomps in other compositions
+            for (var i = 0; i < allComps.length; i++) {
+                var comp = allComps[i];
+                for (var j = 1; j <= comp.numLayers; j++) {
+                    var layer = comp.layer(j);
+                    if (layer.source instanceof CompItem) {
+                        usedAsPrecomp[layer.source.id] = true;
+                    }
+                }
+            }
+
+            // Move precompositions to the "_pre" folder
+            for (var i = 0; i < allComps.length; i++) {
+                var comp = allComps[i];
+                if (usedAsPrecomp[comp.id]) {
+                    precompositions.push(comp);
+                }
+            }
+
+            for (var k = 0; k < precompositions.length; k++) {
+                precompositions[k].parentFolder = precompsFolder;
+            }
+        }
+
+        // Function to sort assets in the "elements" folder into subfolders
+        function sortElementsFolder() {
+            footageFolder = getOrCreateFolder("footage", elementsFolder);
+            audioFolder = getOrCreateFolder("audio", elementsFolder);
+            vectorFolder = getOrCreateFolder("vector", elementsFolder);
+            imagesFolder = getOrCreateFolder("images", elementsFolder);
+
+            for (var i = elementsFolder.numItems; i >= 1; i--) {
+                var item = elementsFolder.item(i);
+                if (item instanceof FootageItem) {
+                    var source = item.mainSource;
+                    var fileName = source.file ? source.file.name.toLowerCase() : "";
+
+                    if (fileName.match(/\.(jpg|jpeg|psd|png|tif|tiff|exr|pdf|bmp|dng|gif)$/i)) {
+                        item.parentFolder = imagesFolder;
+                    } else if (fileName.match(/\.(ai|eps)$/i)) {
+                        item.parentFolder = vectorFolder;
+                    } else if (fileName.match(/\.(mov|mp4|avi|mkv|mxf|m4v|mpg|mpeg|r3d|3gp|wmv)$/i)) {
+                        item.parentFolder = footageFolder;
+		    } else if (fileName.match(/\.(aif|aiff|wav|mp3|flac|m4a|wma)$/i)) {
+                        item.parentFolder = audioFolder;	
+                    } else {
+                        item.parentFolder = elementsFolder;
+                    }
+                }
+            }
+        }
+
+        // Move all items to the root folder
+        for (var i = 1; i <= project.numItems; i++) {
+            moveToRoot(project.item(i));
+        }
+
+        // Delete remaining empty folders
+        deleteEmptyFolders();
+
+        // Create or get the "comps" folder
+        compsFolder = getOrCreateFolder("comps", rootFolder);
+
+        // Create or get the "solids" folder
+        solidsFolder = getOrCreateFolder("solids", rootFolder);
+
+        // Create or get the "elements" folder
+        elementsFolder = getOrCreateFolder("elements", rootFolder);
+
+        // Create or get the "_pre" folder within the "comps" folder
+        precompsFolder = getOrCreateFolder("_pre", compsFolder);
+
+        // Move compositions to the "comps" folder
+        moveCompositionsToFolder();
+
+        // Sort solids into the "solids" folder
+        sortSolidsIntoFolder();
+
+        // Sort remaining assets into the "elements" folder
+        sortRemainingAssetsIntoFolder();
+
+        // Sort precompositions into the "_pre" folder within the "comps" folder
+        sortPrecompsIntoFolder();
+
+        // Sort elements into subfolders within the "elements" folder
+        sortElementsFolder();
+
+        app.endUndoGroup();
+    }
+
+    // Run the function
+    organizeProject();
+}
+
+// Delete Guides
+deleteGuides.onClick = function()
+{
+    // Ensure there is an active project
+    if (app.project === null) {
+        alert("No project open!");
+        return;
+    }
+
+    // Start undo group
+    app.beginUndoGroup("Delete Guide Layers");
+
+    // Get the selected items in the project panel
+    var selectedItems = app.project.selection;
+    
+    // Loop through selected items
+    for (var i = 0; i < selectedItems.length; i++) {
+        var comp = selectedItems[i];
+        
+        // Check if the item is a composition
+        if (comp instanceof CompItem) {
+            // Loop through the layers in the composition
+            for (var j = comp.numLayers; j >= 1; j--) {
+                var layer = comp.layer(j);
+                
+                // Check if the layer is a guide layer
+                if (layer.guideLayer) {
+                    // Unlock the layer if it's locked
+                    if (layer.locked) {
+                        layer.locked = false;
+                    }
+                    
+                    // Remove the guide layer
+                    layer.remove();
+                }
+            }
+        }
+    }
+
+    // End undo group
+    app.endUndoGroup();
+}
+
+// Consolidate
+consolidatePrecomps.onClick = function()
+{
+    // Ensure a project is open
+    if (app.project !== null) {
+        // Start an undo group
+        app.beginUndoGroup("Replace Precomps");
+
+        // Get the currently selected items in the project panel
+        var selectedItems = app.project.selection;
+
+        if (selectedItems.length > 1) {
+            // The first highlighted precomp
+            var mainPrecomp = selectedItems[0];
+
+            // Loop through the selected items starting from the second one
+            for (var i = 1; i < selectedItems.length; i++) {
+                var itemToReplace = selectedItems[i];
+                replacePrecompInstances(mainPrecomp, itemToReplace);
+            }
+        } else {
+            alert("Please select at least two precomps in the project panel.");
+        }
+
+        // End the undo group
+        app.endUndoGroup();
+    } else {
+        alert("Please open a project first.");
+    }
+
+    // Function to replace all instances of a precomp with another precomp
+    function replacePrecompInstances(newComp, oldComp) {
+        // Iterate through all compositions in the project
+        for (var i = 1; i <= app.project.numItems; i++) {
+            var comp = app.project.item(i);
+
+            if (comp instanceof CompItem) {
+                // Iterate through all layers in the composition
+                for (var j = 1; j <= comp.numLayers; j++) {
+                    var layer = comp.layer(j);
+
+                    // Check if the layer is a precomp and matches the old precomp
+                    if (layer.source === oldComp) {
+                        // Replace the layer source with the new precomp
+                        layer.replaceSource(newComp, false);
+                    }
+                }
+            }
+        }
+    }
+}
