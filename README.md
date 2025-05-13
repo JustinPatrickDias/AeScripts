@@ -1,1 +1,2 @@
-Justin's After Effects Scripts
+Justin's vibe-coded After Effects Scripts
+may or may not work lmao
