@@ -2,7 +2,7 @@
 var panelGlobal = this;
 
 var dialog = (panelGlobal instanceof Panel) ? panelGlobal : new Window("palette"); 
-    if ( !(panelGlobal instanceof Panel) ) dialog.text = "JD_Toolbox_v005"; 
+    if ( !(panelGlobal instanceof Panel) ) dialog.text = "JD_Toolbox_v006"; 
     dialog.preferredSize.width = 20; 
     dialog.preferredSize.height = 20; 
     dialog.orientation = "column"; 
@@ -130,7 +130,7 @@ dialog.onResizing = dialog.onResize = function () { this.layout.resize(); }
 
 if ( dialog instanceof Window ) dialog.show();
 
-
+//FUNCTIONS
 
 // Duplicate & Replace Source
 duplicateReplaceSource.onClick = function()
@@ -582,7 +582,6 @@ InOutWorkArea.onClick = function () {
 
 // Layer Namer FX
 layerNamerFX.onClick = function () {
-    // Get the active composition
     var comp = app.project.activeItem;
 
     // Check if the active item is a composition
@@ -591,7 +590,6 @@ layerNamerFX.onClick = function () {
         return;
     }
 
-    // Get the selected layers
     var selectedLayers = comp.selectedLayers;
 
     // Check if layers are selected
@@ -600,36 +598,38 @@ layerNamerFX.onClick = function () {
         return;
     }
 
-    // Start undo group for better undo management
-    app.beginUndoGroup("Rename Layers");
+    app.beginUndoGroup("Adjustment Layer FX Namer");
 
     var errors = [];
 
-    // Loop through selected layers
     for (var i = 0; i < selectedLayers.length; i++) {
         var layer = selectedLayers[i];
 
+        var effects = layer.property("Effects");
+
         // Check if the layer has effects
-        if (layer.property("Effects").numProperties === 0) {
+        if (effects.numProperties === 0) {
             errors.push("Layer " + layer.name + " has no effects applied.");
             continue;
         }
 
         // Gather effect names
         var effectNames = [];
-        for (var j = 1; j <= layer.property("Effects").numProperties; j++) {
-            effectNames.push(layer.property("Effects").property(j).name);
+        for (var j = 1; j <= effects.numProperties; j++) {
+            effectNames.push(effects.property(j).name);
         }
 
-        // Rename the layer based on effects
-        layer.name = effectNames.join(", ");
+        // Rename layer with FX_ prefix and effect names
+        layer.name = "FX_" + effectNames.join(", ");
+
+        // Set label color to Fuchsia (label index 13)
+        layer.label = 13;
     }
 
     app.endUndoGroup();
 
-    // Display errors, if any
     if (errors.length > 0) {
-        alert("Some issues were found:\n\n" + errors.join("\n"));
+        alert("ERROR:\n\n" + errors.join("\n"));
     }
 };
 
