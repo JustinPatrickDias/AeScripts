@@ -15,7 +15,7 @@ if (app.project === null) {
             // Check if the selected item is a Comp
             if (curItem instanceof CompItem) {
                 var oldName = curItem.name;
-                var newName = oldName.replace("_9x16_", "_9x16tt_");
+                var newName = oldName.replace("src", "src_");
 
                 if (oldName !== newName) {
                     curItem.name = newName;
