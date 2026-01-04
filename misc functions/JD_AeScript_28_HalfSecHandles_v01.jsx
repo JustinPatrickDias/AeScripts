@@ -23,7 +23,7 @@
                 layer.startTime += halfSecond;
             }
 
-            // Adjust comp's display start time (shift timecode back by 0.5s)
+            // Adjust comp's display start time (shift timecode back by 0.5s)`
             comp.displayStartTime -= halfSecond;
         }
 

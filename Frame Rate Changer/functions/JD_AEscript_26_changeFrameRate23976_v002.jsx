@@ -1,10 +1,12 @@
 // After Effects Script: Change frame rate of selected compositions to 23.976
-app.beginUndoGroup("Change Frame Rate to 23.976");
 
-var targetFrameRate = 23.976;
+
+
 
 // Function to process selected items
-function setFrameRateForSelectedComps() {
+var targetFrameRate = 23.976;
+function setFrameRateForSelectedComps() 
+{
     var project = app.project;
 
     if (!project) {
@@ -12,7 +14,11 @@ function setFrameRateForSelectedComps() {
         return;
     }
 
+    app.beginUndoGroup("Change Frame Rate to 23.976");
+
     var selectedItems = project.selection;
+
+    
 
     if (selectedItems.length === 0) {
         alert("No items are selected. Please select one or more compositions.");
@@ -36,9 +42,11 @@ function setFrameRateForSelectedComps() {
     } else {
         alert(compCount + " compositions have been updated to " + targetFrameRate + " fps.");
     }
+
+    app.endUndoGroup();
 }
 
 // Run the function
 setFrameRateForSelectedComps();
 
-app.endUndoGroup();
+
