@@ -1,5 +1,5 @@
-// UHD to HD Comp Converter
-// Converts selected 3840x2160 "_uhd" comps to 1920x1080 "_hd" comps at 50% scale
+// Nests UHD comps into HD comps at 50% Scale
+// And renames "_uhd" to "_hd"
 
 app.beginUndoGroup("UHD to HD Nester");
 
