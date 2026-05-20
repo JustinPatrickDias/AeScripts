@@ -20,7 +20,7 @@
         PINK: 4,
         LAVENDER: 5,
         PEACH: 6,
-	SEAFOAM: 7,
+	    SEAFOAM: 7,
         BLUE: 8,
         GREEN: 9,
         PURPLE: 10,
