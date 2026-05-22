@@ -20,10 +20,10 @@ echo.
 
 :: Execute After Effects render command
 echo Starting After Effects render...
-echo Command: "C:\Program Files\Adobe\Adobe After Effects 2026\Support Files\aerender.exe" -project "%selectedfile%"
+echo Command: "C:\Program Files\Adobe\Adobe After Effects 2025\Support Files\aerender.exe" -project "%selectedfile%"
 echo.
 
-"C:\Program Files\Adobe\Adobe After Effects 2026\Support Files\aerender.exe" -project "%selectedfile%"
+"C:\Program Files\Adobe\Adobe After Effects 2025\Support Files\aerender.exe" -project "%selectedfile%"
 
 echo.
 echo Render complete!
