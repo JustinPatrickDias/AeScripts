@@ -38,7 +38,7 @@
         return app.project;
     }
 
-    // Checks if a Comp of Footage is Selected
+    // Checks if a Comp or Footage is Selected
     function Q_CompOrFootageSelected(setStatus)
     {
         var project = Q_ProjectOpen(setStatus);
@@ -186,7 +186,7 @@
         return win;
     }
 
-    // changeFrameRate
+    // Change Frame Rate
     function changeFrameRate(targetFrameRate, setStatus)
     {
         var items = Q_CompOrFootageSelected(setStatus);
@@ -219,7 +219,7 @@
         }
         app.endUndoGroup();
 
-        // Status Message
+        // Set status message
         var parts = [];
         if (compCount > 0)
         {
